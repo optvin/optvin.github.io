@@ -1,0 +1,30 @@
+# Оновлює сторінки товарів (p/<id>/) — для красивого прев'ю посилань з фото товару.
+name: Сторінки товарів для посилань
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # кожні 3 години
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: product-pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Згенерувати сторінки
+        run: node .github/scripts/product-pages.mjs
+      - name: Зберегти зміни
+        run: |
+          git add -A p
+          if git diff --cached --quiet; then echo "без змін"; exit 0; fi
+          git -c user.name="optvin-bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Оновлено сторінки товарів"
+          git push

@@ -810,9 +810,10 @@ document.querySelectorAll('.sheet').forEach((s) => {
 });
 
 let pId = null, pQty = 1;
-// Посилання на окремий товар: https://optvin.github.io/?p=<id> — відкриває одразу цей товар
+// Посилання на окремий товар: https://optvin.github.io/p/<id>/ — відкриває одразу цей товар
 const SITE = 'https://optvin.github.io/';
-const productLink = (id) => `${SITE}?p=${encodeURIComponent(id)}`;
+// /p/<id>/ — окрема сторінка з фото й ціною для прев'ю в месенджерах (її генерує GitHub Actions)
+const productLink = (id) => `${SITE}p/${encodeURIComponent(id)}/`;
 function setProductUrl(id) {
   if (inTg) return;
   try {

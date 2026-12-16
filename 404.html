@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OptVin</title>
+<script>
+(function () {
+  var m = location.pathname.match(/^\/p\/([\w-]+)/);
+  location.replace(m ? '/?p=' + encodeURIComponent(m[1]) : '/');
+})();
+</script>
+</head><body><p><a href="/">Відкрити каталог OptVin</a></p></body></html>
