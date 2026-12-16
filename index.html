@@ -536,6 +536,19 @@ if (tg) {
 
 let DATA = { products: [], categories: [] };
 let cat = 'all', query = '', sort = 'new';
+// Переїзд зі старої адреси сайту: кошик і замовлення приходять у #mig=…
+try {
+  const mm = location.hash.match(/^#mig=([A-Za-z0-9_-]+)/);
+  if (mm) {
+    const m = JSON.parse(decodeURIComponent(escape(atob(mm[1].replace(/-/g, '+').replace(/_/g, '/')))));
+    if (m.cart && !localStorage.getItem('optvin_cart')) localStorage.setItem('optvin_cart', JSON.stringify(m.cart));
+    if (Array.isArray(m.web)) {
+      let cur = []; try { cur = JSON.parse(localStorage.getItem('optvin_web_orders') || '[]'); } catch {}
+      localStorage.setItem('optvin_web_orders', JSON.stringify([...new Set([...cur, ...m.web])].slice(0, 30)));
+    }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+} catch {}
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('optvin_cart') || '{}'); } catch {}
 const saveCart = () => { try { localStorage.setItem('optvin_cart', JSON.stringify(cart)); } catch {} };
