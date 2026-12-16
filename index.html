@@ -817,9 +817,11 @@ const productLink = (id) => `${SITE}p/${encodeURIComponent(id)}/`;
 function setProductUrl(id) {
   if (inTg) return;
   try {
+    // в адресному рядку — гарне посилання /p/<id>/ (з фото в прев'ю), щоб його можна було просто скопіювати
     const u = new URL(location.href);
-    if (id) u.searchParams.set('p', id); else u.searchParams.delete('p');
-    history.replaceState(null, '', u.pathname + u.search + u.hash);
+    u.searchParams.delete('p');
+    const path = id ? `/p/${encodeURIComponent(id)}/` : '/';
+    history.replaceState(null, '', path + u.search + u.hash);
   } catch {}
 }
 async function copyText(t) {
