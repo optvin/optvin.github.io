@@ -3,7 +3,7 @@ name: Сторінки товарів для посилань
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # кожні 3 години
+    - cron: "17 * * * *"   # щогодини (GitHub часто запускає із затримкою)
   workflow_dispatch:
 
 permissions:
